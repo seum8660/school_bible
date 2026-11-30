@@ -1,9 +1,10 @@
 /* 「학교시설 치트키」 책 발간 알림 팝업 — index.html·intro.html·bible.html 공용
    - 하루 동안 보지 않기: localStorage(bookPopupHide = YYYY-MM-DD)
-   - 책 파일: book/ 폴더(HTML). PDF 내려받기는 미니님 요청으로 막아 둠(버튼만 「준비 중」), EPUB은 사이트 용량 때문에 올리지 않음 */
+   - 책 파일: book/fixed/(쪽을 그림으로 굳힌 고정판 — 기기마다 같은 화면), book/phone/(휴대폰 모드). 휴대폰에서 고정판을 열면 휴대폰 모드로 넘어감. PDF 내려받기는 미니님 요청으로 막아 둠(버튼만 「준비 중」), EPUB은 사이트 용량 때문에 올리지 않음 */
 (function(){
   var KEY='bookPopupHide';
-  var BOOK='book/학교시설_치트키_전자책_20261125.html';
+  var BOOK='book/fixed/';
+  var PHONE='book/phone/';
   var IMG='assets/학교시설_치트키_발간홍보_20261124.jpg';
 
   function today(){var d=new Date(),p=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
@@ -17,6 +18,7 @@
   +'#bkPop .bkp-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#137a2c;background:#e8f6ea;border-radius:100px;padding:4px 11px}'
   +'#bkPop h2{margin:10px 0 6px;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.01em;color:#1e2124}'
   +'#bkPop p{margin:0;font-size:14.5px;line-height:1.7;color:#464c53}'
+  +'#bkPop p.bkp-new{margin-top:10px;padding:10px 12px;border-radius:10px;background:#e8f6ea;color:#1e2124;font-size:13.5px}'
   +'#bkPop .bkp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}'
   +'#bkPop .bkp-btns a{flex:1 1 150px;text-align:center;text-decoration:none;font-size:14.5px;font-weight:700;border-radius:10px;padding:12px 14px;border:1px solid #cdd1d5;color:#1e2124;background:#fff}'
   +'#bkPop .bkp-btns a.p{background:#137a2c;border-color:#137a2c;color:#fff}'
@@ -39,8 +41,10 @@
     +    '<span class="bkp-tag">새 책 발간</span>'
     +    '<h2>「학교시설 치트키」 책이 나왔습니다</h2>'
     +    '<p>기획·설계·시공부터 감리·준공·안전점검·계약·인허가까지, 학교시설 업무 81개를 8부로 정리했습니다. 처음 맡은 업무도 이 책 한 권으로 시작하실 수 있습니다.</p>'
+    +    '<p class="bkp-new"><b>휴대폰 모드가 새로 생겼습니다.</b> 휴대폰에서는 화면에 맞춘 휴대폰 모드로 열리고, PC·태블릿에서는 어느 기기에서나 같은 쪽 모양으로 보입니다.</p>'
     +    '<div class="bkp-btns">'
-    +      '<a class="p" href="'+BOOK+'" target="_blank" rel="noopener">바로 읽기<small>브라우저에서 열기</small></a>'
+    +      '<a class="p" href="'+BOOK+'" target="_blank" rel="noopener">바로 읽기<small>PC·태블릿 화면</small></a>'
+    +      '<a href="'+PHONE+'" target="_blank" rel="noopener">휴대폰 모드<small>새로 생김 · 휴대폰 화면</small></a>'
     +      '<a href="#" class="off" aria-disabled="true" onclick="return false">PDF 내려받기<small>준비 중</small></a>'
     +    '</div>'
     +  '</div>'

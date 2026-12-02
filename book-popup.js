@@ -1,9 +1,9 @@
 /* 「학교시설 치트키」 책 발간 알림 팝업 — index.html·intro.html·bible.html 공용
    - 하루 동안 보지 않기: localStorage(bookPopupHide = YYYY-MM-DD)
-   - 책 파일: book/fixed/(쪽을 그림으로 굳힌 고정판 — 기기마다 같은 화면), book/phone/(휴대폰 모드). 휴대폰에서 고정판을 열면 휴대폰 모드로 넘어감. PDF 내려받기는 미니님 요청으로 막아 둠(버튼만 「준비 중」), EPUB은 사이트 용량 때문에 올리지 않음 */
+   - 책 파일: book/read/(글자가 선명한 HTML 형식, 2026-12-02 미니님 결정으로 그림 고정판에서 되돌림), book/phone/(휴대폰 모드). 휴대폰에서 book/read/를 열면 휴대폰 모드로 넘어감. book/fixed/는 옛 주소라 book/read/로 넘겨 줌. PDF 내려받기는 미니님 요청으로 막아 둠(버튼만 「준비 중」), EPUB은 사이트 용량 때문에 올리지 않음 */
 (function(){
   var KEY='bookPopupHide';
-  var BOOK='book/fixed/';
+  var BOOK='book/read/';
   var PHONE='book/phone/';
   var IMG='assets/학교시설_치트키_발간홍보_20261124.jpg';
 
@@ -41,7 +41,7 @@
     +    '<span class="bkp-tag">새 책 발간</span>'
     +    '<h2>「학교시설 치트키」 책이 나왔습니다</h2>'
     +    '<p>기획·설계·시공부터 감리·준공·안전점검·계약·인허가까지, 학교시설 업무 81개를 8부로 정리했습니다. 처음 맡은 업무도 이 책 한 권으로 시작하실 수 있습니다.</p>'
-    +    '<p class="bkp-new"><b>휴대폰 모드가 새로 생겼습니다.</b> 휴대폰에서는 화면에 맞춘 휴대폰 모드로 열리고, PC·태블릿에서는 어느 기기에서나 같은 쪽 모양으로 보입니다.</p>'
+    +    '<p class="bkp-new"><b>휴대폰 모드가 새로 생겼습니다.</b> 휴대폰에서는 화면에 맞춘 휴대폰 모드로 열리고, PC·태블릿에서는 글자가 선명한 화면으로 보입니다.</p>'
     +    '<div class="bkp-btns">'
     +      '<a class="p" href="'+BOOK+'" target="_blank" rel="noopener">바로 읽기<small>PC·태블릿 화면</small></a>'
     +      '<a href="'+PHONE+'" target="_blank" rel="noopener">휴대폰 모드<small>새로 생김 · 휴대폰 화면</small></a>'

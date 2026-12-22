@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCC3V64RW9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FCC3V64RW9');</script>
+<meta charset="UTF-8">
+<title>시험비 · 검사비 · 수수료 — 설계내역 반영 확인 — 핵심 요약</title>
+<meta name="bible:name" content="시험비 · 검사비 · 수수료 반영 확인">
+<meta name="bible:sub" content="품질관리비 · 안전관리비 · 환경검사 · 인증·조달 수수료">
+<meta name="bible:kind" content="지침">
+<meta name="bible:tags" content="시험비,수수료,품질관리비,안전관리비,설계내역">
+<style>
+  :root{
+    --navy:#1B3A5B; --teal:#227C8E; --deep:#14293F;
+    --amber-bg:#FDF0E1; --amber:#D9730D;
+    --panel:#EEF3F7; --panel-line:#D8E2EA;
+    --line:#C9D6E0; --body:#33414F; --meta:#6B7A88; --note:#98A5B1;
+  }
+  @page{ size:A4 portrait; margin:0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:var(--body); background:#fff;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    width:210mm; min-height:297mm; padding:14mm 12mm;
+    background:#fff; page-break-after:always; position:relative;
+  }
+  .page:last-of-type{ page-break-after:auto; }
+  .page.haspin{ display:flex; flex-direction:column; }
+  @media screen{ body{ background:#E9ECEF; } .page{ margin:0 auto 6mm auto; box-shadow:0 1mm 4mm rgba(0,0,0,.18); } }
+
+  .title{
+    margin:0; font-size:18pt; font-weight:800; color:var(--navy);
+    letter-spacing:-0.03em; line-height:1.15; white-space:nowrap;
+  }
+  .ubar{
+    height:1.3mm; width:100%; margin:1.6mm 0 2.2mm 0; border-radius:0.8mm;
+    background:linear-gradient(90deg,var(--navy) 0%,var(--teal) 100%);
+  }
+  .meta{ margin:0 0 3.4mm 0; font-size:6.4pt; font-weight:400; color:var(--meta); line-height:1.4; }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:3.6mm; margin-bottom:3.2mm; }
+  .row1{ margin-bottom:3.2mm; }
+  .page.haspin .rolebar, .page.haspin .row2, .page.haspin .row1{ margin-bottom:auto; }
+  .page.haspin .row1.recap{ margin-bottom:auto; }
+
+  .card{
+    border-top:0.55mm solid var(--navy);
+    border-bottom:0.25mm solid var(--line);
+    border-left:0; border-right:0; border-radius:0;
+    background:none; padding:2.4mm 0 2.6mm 0;
+  }
+  .card.tealtop{ border-top-color:var(--teal); }
+
+  .badge{ display:block; margin-bottom:1.8mm; line-height:1; white-space:nowrap; }
+  .badge .ico{
+    display:inline-block; vertical-align:middle; width:5.4mm; height:5.4mm;
+    border-radius:1.1mm; margin-right:1.6mm;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);
+    text-align:center;
+  }
+  .badge .ico svg{ width:3.4mm; height:3.4mm; margin-top:1mm; }
+  .badge .lb{
+    display:inline-block; vertical-align:middle;
+    font-size:8.6pt; font-weight:800; color:var(--navy); letter-spacing:-0.02em;
+  }
+  .badge .lb i{ font-style:normal; color:var(--teal); font-weight:800; margin-right:1.2mm; }
+
+  .list{ margin:0; padding:0; list-style:none; }
+  .list li{ font-size:7pt; line-height:1.44; padding-left:2.6mm; text-indent:-2.6mm; margin-bottom:0.8mm; }
+  .list li:last-child{ margin-bottom:0; }
+  .list li::before{ content:"· "; color:var(--teal); font-weight:800; }
+
+  .term{ color:var(--navy); font-weight:700; }
+  .num{ color:var(--amber); font-weight:700; }
+  .tl{ color:var(--teal); font-weight:700; }
+
+  .nlist{ margin:0; padding:0; list-style:none; }
+  .nlist li{ font-size:7pt; line-height:1.44; padding-left:5.6mm; margin-bottom:1.1mm; position:relative; }
+  .nlist li:last-child{ margin-bottom:0; }
+  .nlist .no{
+    position:absolute; left:0; top:0.1mm;
+    display:inline-block; width:4.1mm; height:4.1mm; border-radius:50%;
+    background:var(--teal); color:#fff; font-size:5.6pt; font-weight:800;
+    text-align:center; line-height:4.1mm;
+  }
+
+  .formula{
+    background:var(--panel); border-left:1mm solid var(--teal);
+    padding:2.2mm 3mm; margin:0 0 2.4mm 0;
+    text-align:center; font-size:7.6pt; font-weight:700; line-height:1.45; color:var(--navy);
+  }
+  .formula .num{ color:var(--amber); }
+  .formula .sub{ display:block; font-size:6.2pt; font-weight:500; color:var(--meta); margin-top:1mm; text-align:left; }
+
+  .tbl{ width:100%; border-collapse:collapse; margin:0; }
+  .tbl th, .tbl td{
+    border-bottom:0.2mm solid var(--panel-line);
+    padding:0.6mm 0.9mm; text-align:center; font-size:6.4pt; line-height:1.26;
+  }
+  .tbl thead th{
+    background:var(--panel); color:var(--navy); font-weight:700; font-size:6.3pt;
+    border-bottom:0.45mm solid var(--teal);
+  }
+  .tbl td.it{ text-align:left; color:var(--navy); font-weight:700; }
+  .tbl td.lf{ text-align:left; }
+  .tbl .o{ color:var(--amber); font-weight:800; }
+  .tbl .g{ color:var(--meta); }
+  .tbl tbody tr:last-child td{ border-bottom:0; }
+  .tbl td.grp{
+    background:var(--panel); color:var(--navy); font-weight:800; font-size:6.5pt;
+    border-right:0.2mm solid var(--panel-line);
+  }
+
+  .rolebar{
+    background:var(--amber-bg); padding:1.8mm 2.4mm; margin:0 0 2.2mm 0; border-radius:0.8mm;
+  }
+  .rolebar .rico{
+    display:inline-block; vertical-align:middle; width:5mm; height:5mm;
+    border-radius:1mm; background:var(--amber); text-align:center; margin-right:1.6mm;
+  }
+  .rolebar .rico svg{ width:3.2mm; height:3.2mm; margin-top:0.9mm; }
+  .rolebar .rtx{
+    display:inline-block; vertical-align:middle; width:calc(100% - 7mm);
+    font-size:6.9pt; line-height:1.42; color:#5A3410;
+  }
+  .rolet{ color:var(--amber); font-weight:800; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:1.5mm; }
+  .chip{
+    font-size:6.3pt; line-height:1.3; background:var(--panel);
+    border:0.25mm solid var(--panel-line); border-radius:1mm;
+    padding:1mm 1.9mm; color:var(--body); white-space:nowrap;
+  }
+  .chip b{ color:var(--navy); font-weight:700; }
+  .chip .num{ font-weight:700; }
+
+  .conclude{
+    background:linear-gradient(90deg,var(--navy) 0%,var(--teal) 100%);
+    color:#fff; border-radius:1.2mm; padding:3mm 4mm; margin:0 0 2.6mm 0;
+  }
+  .conclude .ct{ font-size:6.2pt; font-weight:700; letter-spacing:0.08em; opacity:.82; margin-bottom:1mm; }
+  .conclude .cb{ font-size:8pt; font-weight:700; line-height:1.45; }
+
+  .rule-gray{ height:0.25mm; background:var(--line); margin:0 0 1.6mm 0; }
+  .note{ text-align:center; font-size:5.9pt; line-height:1.42; color:var(--note); margin:0; }
+  .pgno{ text-align:center; font-size:5.9pt; color:var(--note); margin:1.2mm 0 0 0; font-weight:700; letter-spacing:0.06em; }
+
+  .page.haspin .rolebar, .page.haspin .row2, .page.haspin .row1, .page.haspin .row1.recap{ margin-bottom:4mm !important; } .page .rule-gray{ margin-top:auto; }
+  .title{font-size:16.5pt}
+  .tbl th,.tbl td{padding:.75mm 1.1mm}
+  .tbl td,.tbl thead th{font-size:6.7pt;line-height:1.34}
+  .page.haspin .row1,.page.haspin .rolebar{margin-bottom:3.4mm!important}
+</style></head><body>
+<div class="page haspin">
+<h1 class="title">시험비 · 검사비 · 수수료 — 설계내역 반영 확인</h1>
+<div class="ubar"></div>
+<p class="meta">근거: 「건설기술 진흥법」 제55조·제56조·제63조, 시행령 제89조·제100조, 시행규칙 제53조(별표 6)·제60조 · 「건설공사 품질관리 업무지침」 제8조(별표 2) · 「학교보건법 시행규칙」 제3조 · 「환경보건법」 제23조 · 「녹색건축물 조성 지원법 시행령」 제11조의3·제12조 ｜ 기준일: 2026. 12. 22.</p>
+<div class="rolebar"><span class="rtx" style="width:100%"><span class="rolet">왜 확인하나</span> — 시험비 · 검사비 · 수수료는 금액이 작아 설계내역에서 빠지기 쉽고, 빠지면 공사 중 <b class="term">설계변경</b>으로 이어진다. 발주 전에 시방서 · 도면 · 내역서를 맞춰 보고 빠진 항목을 채운다.</span></div><div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>1</i>품질관리비 산출 구조 <span style="font-weight:500">(건설기술 진흥법 시행규칙 별표 6)</span></span></span><table class="tbl"><colgroup><col style="width:23%"><col style="width:37%"><col style="width:40%"></colgroup><thead><tr><th>항목</th><th>산출</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">품질시험비</td><td class="lf">인건비 · 공공요금 · 재료비 · 장비손료 · 시설비 · 검정교정비 · 차량비</td><td class="lf">재료비 = (인건비 + 공공요금)의 <span class="num">1%</span> · 시설비와 검정교정비 = 품질시험비의 <span class="num">3%</span></td></tr><tr><td class="it">품질관리 기술인 인건비</td><td class="lf">배치기준(별표 5)에 따른 배치 인원 × 기간</td><td class="lf">시험관리인(최하위 등급자) 인건비는 간접노무비에 포함된 것으로 보아 <b class="term">따로 계상하지 않음</b></td></tr><tr><td class="it">문서 작성·관리비 / 교육·훈련비</td><td class="lf">각각 품질관리 기술인 인건비의 <span class="num">1%</span></td><td class="lf">교육·훈련은 품질관리(시험)계획서에 실시방법을 적은 것만</td></tr><tr><td class="it">품질검사비</td><td class="lf">품질시험비의 <span class="num">1%</span></td><td class="lf">시험 결과 검사 · 구매품 검사 등</td></tr><tr><td class="it">그 밖의 비용</td><td class="lf">품질관리활동비 총액의 <span class="num">1%</span> 이내</td><td class="lf">발주자가 인정한 예비 비용</td></tr></tbody></table><div style="height:1.6mm"></div><ul class="list"><li><b class="term">계획 수립 대상</b> — 품질시험계획: 총공사비 <span class="num">5억원</span> 이상 토목공사 · 연면적 <span class="num">660㎡</span> 이상 건축공사 · 총공사비 <span class="num">2억원</span> 이상 전문공사(시행령 제89조제2항)</li><li><b class="term">입찰공고 명시</b> — 발주자는 산출한 품질관리비와 그 명세를 설계도서에 적고, 입찰참가자가 <b class="term">조정 없이</b> 입찰금액에 반영하도록 공고한다</li><li><b class="term">정산</b> — 시험성적서 등으로 확인한 품질관리 활동실적에 따라 정산한다</li></ul></div></div><div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>2</i>품질시험 종목과 횟수 <span style="font-weight:500">(건설공사 품질관리 업무지침 제8조 별표 2)</span></span></span><table class="tbl"><colgroup><col style="width:15%"><col style="width:33%"><col style="width:26%"><col style="width:26%"></colgroup><thead><tr><th>자재 · 공종</th><th>시험 종목</th><th>시험 횟수</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">가설기자재</td><td class="lf">파이프서포트 압축 · 강관비계 부재 인장·휨·압축 · 시스템비계·동바리 부재</td><td class="lf">제품규격마다(3개) · 공급자마다</td><td class="lf">시스템동바리·비계 설계면 빠뜨리기 쉬움</td></tr><tr><td class="it">PHC 말뚝</td><td class="lf">겉모양 · 치수 · 휨강도 · 축력 휨강도 · 전단강도 · PC강재 및 철근 배치</td><td class="lf">제조회사마다 · <span class="num">200개</span>마다</td><td class="lf">말뚝기초일 때. 말뚝 수량이 바뀌면 함께 조정</td></tr><tr><td class="it">포틀랜드 시멘트</td><td class="lf">화학성분 · 분말도 · 안정도 · 응결시간 · 압축강도 · 수화열</td><td class="lf">제조회사별 · <span class="num">300톤</span>마다</td><td class="lf">수화열은 1·3·5종이면 제외</td></tr><tr><td class="it">콘크리트(레미콘)</td><td class="lf">온도 · 슬럼프 · 공기량 · 염화물량 · 단위수량 · 압축강도</td><td class="lf">배합별 · 1일 타설량 <span class="num">120㎥</span> 미만은 타설일마다, 이상은 120㎥마다 (온도는 120㎥마다)</td><td class="lf"><b class="term">하루 타설량</b>으로 셈. 총물량 ÷ 120㎥보다 늘 수 있음</td></tr><tr><td class="it">콘크리트 배합</td><td class="lf">배합설계 · 현장배합수정</td><td class="lf">재료가 다른 배합마다 · 작업 개시 전 1회</td><td class="lf">레미콘 공장 배합설계 자료로 대신할 수 있는지 확인</td></tr><tr><td class="it">철근콘크리트용 봉강</td><td class="lf">항복강도 · 인장강도 · 연신율 · 굽힘성 · 화학성분 · 겉모양 · 치수 · 무게</td><td class="lf">제조회사별 · 제품규격별 <span class="num">50톤</span>마다</td><td class="lf">지름별로 따로 셈</td></tr><tr><td class="it">벽돌</td><td class="lf">콘크리트벽돌 · 점토벽돌의 겉모양 · 치수 · 압축강도 · 흡수율 등</td><td class="lf">콘크리트벽돌 <span class="num">10만 매</span> · 점토벽돌 <span class="num">5만 매</span>마다</td><td class="lf">조적 공사가 있을 때</td></tr><tr><td class="it">타일 · 석재</td><td class="lf">타일 흡수율 · 내균열성 · 내마모성 · 꺾임강도 등 / 석재 밀도 · 흡수율 · 압축강도</td><td class="lf">타일: 제조회사별 · 제품규격별 / 석재: 골재원마다 · 재질 변화 시마다</td><td class="lf">타일은 종류·용도에 따라 종목 구분</td></tr><tr><td class="it">콘크리트용 골재</td><td class="lf">염화물 함유량</td><td class="lf">바다모래: 공급회사별 · 1일 3회 이상</td><td class="lf">현장 배합이면 밀도·입도 등 다른 종목도 확인</td></tr><tr><td class="it">방수재</td><td class="lf">시멘트액체방수제 · 도막방수재의 투수비 · 부착강도 · 인장 · 인열 등</td><td class="lf">제조회사별 · 제품규격별</td><td class="lf">설계 자재에 맞는 종목을 별표 2에서 확인</td></tr><tr><td class="it">단열재</td><td class="lf">초기 열전도율 · 밀도 · 흡수량 · 압축강도 · 굴곡강도 · 연소성 등</td><td class="lf">시공면적 <span class="num">1,000㎡</span>마다 · 1,000매마다</td><td class="lf">에너지절약계획서의 단열 사양과 대조</td></tr><tr><td class="it">창호 · 유리</td><td class="lf">복층유리 이슬점 · 봉착 내구성 · 열관류저항 / 창세트 내풍압 · 기밀 · 수밀 · 단열</td><td class="lf">제조회사별 · 제품규격별</td><td class="lf">에너지 성능 기준과 함께 확인</td></tr><tr><td class="it">철골 용접부</td><td class="lf">내부결함(방사선 · 초음파) · 표면결함(육안)</td><td class="lf">방사선 <span class="num">10이음</span>마다 1장 등 · 초음파 <span class="num">20개소</span>마다 1개소 · 육안 10% 이상</td><td class="lf">강당·체육관 지붕 등 철골조. 자분탐상은 시방서 근거 확인</td></tr><tr><td class="it">말뚝 동재하시험</td><td class="lf">지지력 확인</td><td class="lf">전체 말뚝의 <span class="num">1%</span> 이상(최소 1개)</td><td class="lf">시방서가 더 많은 횟수를 정하면 시방서를 따름</td></tr></tbody></table></div></div>
+<div class="rule-gray"></div><p class="note">시험 종목과 횟수는 대표 항목입니다. 설계에 쓴 자재의 전체 기준은 「건설공사 품질관리 업무지침」 별표 2 원문을 확인하세요.</p><p class="pgno">1 / 3</p>
+</div>
+<div class="page haspin">
+<h1 class="title">시험비 · 검사비 · 수수료 — 설계내역 반영 확인 (계속)</h1>
+<div class="ubar"></div>
+<div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>3</i>공사시방서로 정하는 시험 <span style="font-weight:500">(업무지침 제8조제2항)</span></span></span><table class="tbl"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th>시험</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">타일 부착강도 시험</td><td class="lf">시방서에 기준만 있고 내역에 시험비가 없는 경우가 있음</td></tr><tr><td class="it">말뚝 시험시공 · 재항타 동재하시험</td><td class="lf">본말뚝 동재하시험과 별도. 시방서가 요구하면 내역에도 반영</td></tr><tr><td class="it">말뚝 이음 비파괴검사(자분탐상)</td><td class="lf">말뚝 이음 용접이 있을 때</td></tr></tbody></table></div></div><div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>4</i>안전관리비 <span style="font-weight:500">(건설기술 진흥법 시행규칙 제60조)</span></span></span><table class="tbl"><colgroup><col style="width:25%"><col style="width:8%"><col style="width:32%"><col style="width:35%"></colgroup><thead><tr><th>항목</th><th>제1항</th><th>계상 기준</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">안전관리계획서 작성·검토비</td><td class="lf">1호</td><td class="lf">엔지니어링사업 대가기준</td><td class="lf">안전관리계획 수립 대상 공사(소규모안전관리계획은 작성비)</td></tr><tr><td class="it">안전점검비</td><td class="lf">2호</td><td class="lf">안전점검 대가의 세부 산출기준</td><td class="lf">천공기 · 항타기 · 흙막이 · 거푸집 · 동바리 등 공종별 횟수</td></tr><tr><td class="it">주변 건축물 피해방지대책</td><td class="lf">3호</td><td class="lf">사전보강 · 보수 · 임시이전 비용</td><td class="lf">발파 · 굴착으로 주변 건축물에 영향이 있을 때</td></tr><tr><td class="it">공사장 주변 통행안전관리</td><td class="lf">4호</td><td class="lf">통행안전시설 설치비 · <b class="term">신호수 배치비</b></td><td class="lf">학교 사용 중 공사는 학생 통행로 분리와 함께 검토</td></tr><tr><td class="it">계측장비 · CCTV 등 모니터링</td><td class="lf">5호</td><td class="lf">공정별 안전점검계획에 따른 설치 · 운용비</td><td class="lf">공기가 늘면 운용 기간도 조정</td></tr><tr><td class="it">가설구조물 구조 안전성 확인</td><td class="lf">6호</td><td class="lf">관계전문가 확인 비용</td><td class="lf">비계 · 거푸집 · 동바리 등</td></tr><tr><td class="it">무선설비 · 무선통신 안전관리체계</td><td class="lf">7호</td><td class="lf">구입 · 대여 · 유지비, 구축 · 사용비</td><td class="lf">스마트 안전장비를 쓸 때</td></tr></tbody></table><div style="height:1.6mm"></div><ul class="list"><li><b class="term">증액</b> — 발주자의 요구나 귀책사유로 공사기간 연장 · 설계변경 · 안전점검 추가편성이 생기면 안전관리비를 늘려 계상한다(제3항)</li><li><b class="term">정산</b> — 확인된 안전관리 활동실적에 따라 정산하고, 목적 외에는 쓸 수 없다(제4항)</li><li>산업안전보건법의 산업안전보건관리비와는 <b class="term">다른 비용</b>이므로 따로 계상한다</li></ul></div></div><div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>5</i>준공 전 검사 · 시험 · 구조검토</span></span><table class="tbl"><colgroup><col style="width:20%"><col style="width:29%"><col style="width:24%"><col style="width:27%"></colgroup><thead><tr><th>항목</th><th>내용</th><th>근거</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">실내공기질 측정</td><td class="lf">폼알데하이드 · 총휘발성유기화합물 · 라돈 등 · 기숙사는 벤젠 · 톨루엔 등 포함</td><td class="lf">학교보건법 시행규칙 제3조(별표 4의2)</td><td class="lf">측정 지점 × 항목. 기준 초과 때 재측정 기간을 준공 일정에 반영</td></tr><tr><td class="it">어린이활동공간 확인검사</td><td class="lf">도료 · 마감재 · 바닥재 · 목재 · 실내공기질</td><td class="lf">환경보건법 제23조제6항</td><td class="lf">신축, 정해진 규모 이상 증축·수선. 초등학교 교실 · 유치원 등</td></tr><tr><td class="it">모래 등 토양 검사</td><td class="lf">납 · 카드뮴 · 6가크로뮴 · 수은 · 비소 · 기생충(란)</td><td class="lf">환경보건법 시행령 제16조(별표 2)</td><td class="lf">어린이활동공간의 모래 바닥. 출장비 포함 여부 확인</td></tr><tr><td class="it">하수관 수밀시험</td><td class="lf">관경별</td><td class="lf">하수도 공사 표준시방</td><td class="lf">관경별 개소 수로 계상</td></tr><tr><td class="it">기계설비 T.A.B</td><td class="lf">시스템 검토 · 풍량 · 소음 측정 · 최종보고서</td><td class="lf">기계설비법 제14조(기계설비 기술기준)</td><td class="lf">공조 · 환기 설비가 있을 때. 장비 · 취출구 수량과 연동</td></tr><tr><td class="it">비구조요소 내진 구조검토</td><td class="lf">조적 칸막이벽 · 치장벽돌 · 파라펫</td><td class="lf">건축물 내진설계기준(KDS 41 17 00)</td><td class="lf">설계용역에 포함됐는지 먼저 확인</td></tr></tbody></table></div></div>
+<div class="rule-gray"></div><p class="note">환경 · 위생 검사는 시설 종류에 따라 적용 법령이 다릅니다. 도서관 등 학교가 아닌 시설은 「실내공기질 관리법」을 함께 확인하세요.</p><p class="pgno">2 / 3</p>
+</div>
+<div class="page haspin">
+<h1 class="title">시험비 · 검사비 · 수수료 — 설계내역 반영 확인 (계속)</h1>
+<div class="ubar"></div>
+<div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>6</i>인증 · 조달 · 보증 수수료</span></span><table class="tbl"><colgroup><col style="width:23%"><col style="width:29%"><col style="width:23%"><col style="width:25%"></colgroup><thead><tr><th>수수료</th><th>대상 · 기준</th><th>근거</th><th>확인할 점</th></tr></thead><tbody><tr><td class="it">제로에너지건축물(ZEB) 인증</td><td class="lf">신축 · 재축 · 전부 개축 · 별개 건축물 증축, 연면적 <span class="num">500㎡</span> 이상</td><td class="lf">녹색건축물 조성 지원법 시행령 제12조(별표 1)</td><td class="lf">종전 건축물 에너지효율등급 인증은 제로에너지건축물 인증으로 통합. 기숙사 제외</td></tr><tr><td class="it">녹색건축 인증</td><td class="lf">신축 · 재축 · 별개 건축물 증축, 연면적 합계 <span class="num">3,000㎡</span> 이상</td><td class="lf">같은 법 시행령 제11조의3</td><td class="lf">에너지 절약계획서 제출 대상일 것</td></tr><tr><td class="it">장애물 없는 생활환경(BF) 인증</td><td class="lf">신축 · 별개 건축물 증축 · 전부 개축 · 재축하는 대통령령 지정 시설</td><td class="lf">장애인등편의법 제10조의2제3항</td><td class="lf">예비인증 · 본인증 각각 확인</td></tr><tr><td class="it">교육시설 안전인증</td><td class="lf">유치원 · 학교 연면적 <span class="num">100㎡</span> 이상</td><td class="lf">교육시설법 시행령 제13조</td><td class="lf">시설부대비 등 사업비로 확보</td></tr><tr><td class="it">조달수수료</td><td class="lf">관급자재 구매 등 조달청 이용</td><td class="lf">조달사업법 제16조 · 시행령 제20조</td><td class="lf">품목별 반영 여부와 <b class="term">설계 시점의 요율</b> 확인</td></tr><tr><td class="it">하도급대금 지급보증서 발급수수료</td><td class="lf">도급금액 산출내역서에 분명하게 적음</td><td class="lf">건설산업기본법 제34조제3항</td><td class="lf">공사 규모별 요율 확인</td></tr><tr><td class="it">건설기계 대여대금 지급보증서 발급수수료</td><td class="lf">도급금액 산출내역서에 분명하게 적음</td><td class="lf">건설산업기본법 제68조의3제3항</td><td class="lf">공종별 요율 확인</td></tr></tbody></table><div style="height:1.6mm"></div><ul class="list"><li>인증 수수료는 공사 내역이 아니라 <b class="term">사업비(시설부대비 등)</b>에 잡는 경우가 많으니 예산 단계에서 확보 여부를 확인한다</li><li>수수료 금액과 요율은 해마다 바뀔 수 있으므로 인증기관 · 조달청 · 보증기관의 <b class="term">현행 기준</b>으로 산정한다</li></ul></div></div><div class="row1"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>7</i>발주 전 확인 순서</span></span><ol class="nlist"><li><span class="no">1</span><b class="term">공종 확인</b> — 말뚝 · 철골 · 조적 · 방수 · 단열 · 창호 · 운동장 등 해당 공종을 도면에서 고른다</li><li><span class="no">2</span><b class="term">시방서 대조</b> — 시방서가 요구하는 시험과 횟수가 내역서에 있는지 본다</li><li><span class="no">3</span><b class="term">수량 연동</b> — 콘크리트 · 철근 · 말뚝 · 단열 면적이 바뀌면 시험 횟수도 고친다</li><li><span class="no">4</span><b class="term">사업비 확인</b> — 인증 · 검사 수수료가 공사비와 사업비 중 어디에 잡혔는지 확인한다</li><li><span class="no">5</span><b class="term">일정 반영</b> — 공기질 측정 · 확인검사 · 본인증 기간을 준공 일정에 넣는다</li><li><span class="no">6</span><b class="term">정산 근거</b> — 시험성적서 · 활동실적을 남기도록 착공 때 안내한다</li></ol></div></div><div class="row1 recap"><div class="card"><span class="badge"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span class="lb"><i>8</i>핵심 수치 재확인</span></span><div class="chips"><span class="chip"><b class="term">레미콘</b> <span class="num">120㎥</span></span><span class="chip"><b class="term">철근</b> 규격별 <span class="num">50톤</span></span><span class="chip"><b class="term">시멘트</b> <span class="num">300톤</span></span><span class="chip"><b class="term">PHC 말뚝</b> <span class="num">200개</span></span><span class="chip"><b class="term">단열재</b> <span class="num">1,000㎡</span></span><span class="chip"><b class="term">동재하</b> <span class="num">1%</span> 이상</span><span class="chip"><b class="term">품질시험계획</b> 건축 <span class="num">660㎡</span> · 토목 <span class="num">5억원</span> · 전문 <span class="num">2억원</span></span><span class="chip"><b class="term">ZEB</b> <span class="num">500㎡</span></span><span class="chip"><b class="term">녹색건축</b> <span class="num">3,000㎡</span></span><span class="chip"><b class="term">교육시설 안전인증</b> <span class="num">100㎡</span></span></div></div></div>
+<div class="rule-gray"></div><p class="note">본 요약은 실무 참고용입니다. 적용 전에 국가법령정보센터의 현행 원문을 확인하세요. 관련 요약: 27 건설공사 품질관리 업무지침</p><p class="pgno">3 / 3</p>
+</div>
+</body></html>

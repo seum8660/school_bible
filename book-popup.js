@@ -1,67 +1,47 @@
-/* 「학교시설 치트키」 책 발간 알림 팝업 — index.html·intro.html·bible.html 공용
-   - 하루 동안 보지 않기: localStorage(bookPopupHide = YYYY-MM-DD)
-   - 책 파일: book/read/(글자가 선명한 HTML 형식, 2026-12-02 미니님 결정으로 그림 고정판에서 되돌림), book/phone/(휴대폰 모드). 휴대폰에서 book/read/를 열면 휴대폰 모드로 넘어감. book/fixed/는 옛 주소라 book/read/로 넘겨 줌. PDF 내려받기는 미니님 요청으로 막아 둠(버튼만 「준비 중」), EPUB은 사이트 용량 때문에 올리지 않음 */
+/* claudemin.com 이전 안내 — 팝업과 화면 아래 안내 한 줄 (학교시설 치트키, 학교시설 미니허브 공용)
+   - 오늘 하루 보지 않기: localStorage(movedHide = YYYY-MM-DD)
+   - 영상과 그림은 claudemin.com 에 있는 소개 영상을 그대로 불러옵니다
+   - 치트키에서는 책 발간 알림 팝업(book-popup.js)을 이 파일로 바꿔 넣었습니다. 전자책은 claudemin.com 으로 옮겼습니다 */
 (function(){
-  var KEY='bookPopupHide';
-  var BOOK='book/read/';
-  var PHONE='book/phone/';
-  var IMG='assets/학교시설_치트키_발간홍보_20261124.jpg';
-
+  if(window.__moved)return;window.__moved=1;
+  var KEY='movedHide',TO='https://claudemin.com/',NAME=/school_bible/.test(location.pathname)?'학교시설 치트키':'학교시설 미니허브';
   function today(){var d=new Date(),p=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
   function hidden(){try{return localStorage.getItem(KEY)===today();}catch(e){return false;}}
-
+  var F='font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;word-break:keep-all;';
   var css=''
-  +'#bkPop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,20,24,.55);backdrop-filter:blur(3px);font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}'
-  +'#bkPop .bkp{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#1e2124;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.35)}'
-  +'#bkPop .bkp-img{display:block;width:100%;height:auto;border-radius:16px 16px 0 0;background:#f3f5f2}'
-  +'#bkPop .bkp-b{padding:20px 22px 6px}'
-  +'#bkPop .bkp-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#137a2c;background:#e8f6ea;border-radius:100px;padding:4px 11px}'
-  +'#bkPop h2{margin:10px 0 6px;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.01em;color:#1e2124}'
-  +'#bkPop p{margin:0;font-size:14.5px;line-height:1.7;color:#464c53}'
-  +'#bkPop p.bkp-new{margin-top:10px;padding:10px 12px;border-radius:10px;background:#e8f6ea;color:#1e2124;font-size:13.5px}'
-  +'#bkPop .bkp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}'
-  +'#bkPop .bkp-btns a{flex:1 1 150px;text-align:center;text-decoration:none;font-size:14.5px;font-weight:700;border-radius:10px;padding:12px 14px;border:1px solid #cdd1d5;color:#1e2124;background:#fff}'
-  +'#bkPop .bkp-btns a.p{background:#137a2c;border-color:#137a2c;color:#fff}'
-  +'#bkPop .bkp-btns a:hover{filter:brightness(.96)}'
-  +'#bkPop .bkp-btns a.off{color:#8a949e;background:#f4f5f6;border-color:#e6e8ea;cursor:not-allowed;filter:none}'
-  +'#bkPop .bkp-btns small{display:block;font-size:11.5px;font-weight:500;opacity:.75;margin-top:2px}'
-  +'#bkPop .bkp-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px 16px;margin-top:14px;border-top:1px solid #e6e8ea;font-size:13.5px}'
-  +'#bkPop .bkp-f label{display:flex;align-items:center;gap:6px;color:#6d7882;cursor:pointer}'
-  +'#bkPop .bkp-f button{font:inherit;font-weight:700;border:0;background:#f4f5f6;color:#1e2124;border-radius:8px;padding:8px 16px;cursor:pointer}'
-  +'@media(max-width:520px){#bkPop h2{font-size:18px}#bkPop .bkp-b{padding:16px 16px 4px}#bkPop .bkp-f{padding:12px 16px 14px}}';
-
-  function show(){
-    if(document.getElementById('bkPop')) return;
-    var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
-    var w=document.createElement('div'); w.id='bkPop'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','학교시설 치트키 책 발간 안내');
-    w.innerHTML=''
-    +'<div class="bkp">'
-    +  '<a href="'+BOOK+'" target="_blank" rel="noopener"><img class="bkp-img" src="'+IMG+'" alt="학교시설 치트키 — 학교시설 담당자가 꼭 아는 실무의 지름길"></a>'
-    +  '<div class="bkp-b">'
-    +    '<span class="bkp-tag">새 책 발간</span>'
-    +    '<h2>「학교시설 치트키」 책이 나왔습니다</h2>'
-    +    '<p>기획·설계·시공부터 감리·준공·안전점검·계약·인허가까지, 학교시설 업무 81개를 8부로 정리했습니다. 처음 맡은 업무도 이 책 한 권으로 시작하실 수 있습니다.</p>'
-    +    '<p class="bkp-new"><b>휴대폰 모드가 새로 생겼습니다.</b> 휴대폰에서는 화면에 맞춘 휴대폰 모드로 열리고, PC·태블릿에서는 글자가 선명한 화면으로 보입니다.</p>'
-    +    '<div class="bkp-btns">'
-    +      '<a class="p" href="'+BOOK+'" target="_blank" rel="noopener">바로 읽기<small>PC·태블릿 화면</small></a>'
-    +      '<a href="'+PHONE+'" target="_blank" rel="noopener">휴대폰 모드<small>새로 생김 · 휴대폰 화면</small></a>'
-    +      '<a href="#" class="off" aria-disabled="true" onclick="return false">PDF 내려받기<small>준비 중</small></a>'
-    +    '</div>'
-    +  '</div>'
-    +  '<div class="bkp-f"><label><input type="checkbox" id="bkHide"> 오늘 하루 보지 않기</label><button type="button" id="bkX">닫기</button></div>'
-    +'</div>';
-    document.body.appendChild(w);
-    function close(){
-      var c=document.getElementById('bkHide');
-      if(c&&c.checked){try{localStorage.setItem(KEY,today());}catch(e){}}
-      w.remove(); document.removeEventListener('keydown',esc);
-    }
-    function esc(e){if(e.key==='Escape')close();}
-    document.getElementById('bkX').addEventListener('click',close);
-    w.addEventListener('click',function(e){if(e.target===w)close();});
-    document.addEventListener('keydown',esc);
+  +'#mvBar{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 18px;min-height:48px;padding:6px 16px;background:#0b57ab;color:#fff;font-size:15.5px;font-weight:500;line-height:1.5;'+F+'}'
+  +'#mvBar a{display:inline-flex;align-items:center;min-height:36px;color:#fff;font-weight:700;text-decoration:none;transition:color .2s}#mvBar a:hover{color:#bcd6f5}'
+  +'#mvPop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(37,39,43,.55);'+F+'}'
+  +'#mvPop .mv{width:min(600px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#25272b;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.35)}'
+  +'#mvPop video{display:block;width:100%;aspect-ratio:16/9;background:#25272b;border-radius:8px 8px 0 0}'
+  +'#mvPop .mv-b{padding:22px 24px 8px}'
+  +'#mvPop h2{margin:0 0 8px;font-size:23px;line-height:1.35;font-weight:700;letter-spacing:-.03em;color:#25272b}'
+  +'#mvPop h2 b{color:#0b57ab;font-weight:700}'
+  +'#mvPop p{margin:0;font-size:16px;line-height:1.7;font-weight:400;color:#3d4a59}'
+  +'#mvPop .mv-go{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:18px;border-radius:6px;background:#0b57ab;color:#fff;font-size:17px;font-weight:700;text-decoration:none;transition:background .2s}#mvPop .mv-go:hover{background:#25272b}'
+  +'#mvPop .mv-f{display:flex;justify-content:space-between;gap:12px;padding:6px 24px 12px}'
+  +'#mvPop .mv-f button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#5b6470;cursor:pointer;transition:color .2s}#mvPop .mv-f button:hover{color:#0b57ab}'
+  +'#mvPop :focus-visible,#mvBar :focus-visible{outline:2px solid #0b57ab;outline-offset:2px;border-radius:3px}#mvBar :focus-visible{outline-color:#fff}'
+  +'@media(max-width:520px){#mvPop .mv-b{padding:18px 18px 6px}#mvPop h2{font-size:20px}#mvPop .mv-f{padding:4px 18px 10px}#mvBar{font-size:15px}}'
+  +'@media print{#mvBar,#mvPop{display:none!important}}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+  function bar(){var b=el('div');b.id='mvBar';b.setAttribute('role','note');b.appendChild(el('span','',NAME+'는 claudemin.com으로 이사했습니다.'));var a=el('a','','새 주소로 가기');a.href=TO;b.appendChild(a);document.body.appendChild(b);
+    var pad=function(){document.body.style.paddingBottom=b.offsetHeight+'px';};pad();addEventListener('resize',pad);}
+  function pop(){
+    var w=el('div');w.id='mvPop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','mvT');
+    var m=el('div','mv'),v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.controls=true;v.preload='metadata';v.poster=TO+'img/promo.avif';v.src=TO+'film/promo.mp4?3';v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-label','claudemin 소개 영상');
+    var b=el('div','mv-b'),h=el('h2');h.id='mvT';h.appendChild(document.createTextNode(NAME+'가 '));h.appendChild(el('b','','claudemin.com'));h.appendChild(document.createTextNode('으로 이사했습니다'));
+    var go=el('a','mv-go','claudemin.com으로 가기');go.href=TO;
+    b.appendChild(h);b.appendChild(el('p','','학교시설 업무 자료와 도구를 claudemin.com 한곳에 모았습니다. 새 자료와 고침은 claudemin.com에 올립니다.'));b.appendChild(go);
+    var f=el('div','mv-f'),d=el('button','','오늘 하루 보지 않기'),c=el('button','','닫기');d.type=c.type='button';f.appendChild(d);f.appendChild(c);
+    m.appendChild(v);m.appendChild(b);m.appendChild(f);w.appendChild(m);document.body.appendChild(w);
+    var last=document.activeElement,of=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+    function close(){v.pause();w.remove();document.documentElement.style.overflow=of;removeEventListener('keydown',key);if(last&&last.focus)try{last.focus();}catch(e){}}
+    function key(e){if(e.key==='Escape')close();else if(e.key==='Tab'){var q=w.querySelectorAll('a,button'),a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}}
+    d.onclick=function(){try{localStorage.setItem(KEY,today());}catch(e){}close();};c.onclick=close;w.addEventListener('click',function(e){if(e.target===w)close();});addEventListener('keydown',key);
+    go.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
   }
-  window.openBookPopup=show;
-  if(hidden()) return;
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show); else show();
+  function start(){bar();if(!hidden())pop();}
+  if(document.body)start();else addEventListener('DOMContentLoaded',start);
 })();
